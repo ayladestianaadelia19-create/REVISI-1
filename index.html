@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transisi Morph di PowerPoint - Tema Astronout</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #090d16;
+      background-image:
+        radial-gradient(2px 2px at 15% 20%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1.5px 1.5px at 80% 15%, rgba(165, 243, 252, 0.8), transparent),
+        radial-gradient(2px 2px at 70% 75%, rgba(254, 240, 138, 0.75), transparent),
+        radial-gradient(1.5px 1.5px at 25% 85%, rgba(216, 180, 254, 0.8), transparent),
+        radial-gradient(circle at 20% 25%, rgba(56, 189, 248, 0.22), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(139, 92, 246, 0.25), transparent 50%),
+        linear-gradient(160deg, #070b14 0%, #111827 55%, #1e1b4b 100%);
+      color: #f8fafc;
+      padding: 20px;
+    }
+
+    .halaman {
+      width: 100%;
+      max-width: 490px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: muncul 0.35s ease;
+    }
+
+    .halaman.aktif {
+      display: flex;
+    }
+
+    @keyframes muncul {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= SLIDE 1: HALAMAN PEMBUKA (JUDUL & TUJUAN) ================= */
+    .box-start {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 26px;
+      padding: 28px 22px;
+      text-align: left;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+      width: 100%;
+    }
+
+    .top-orbit {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .badge-orbit {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      color: #7dd3fc;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+    }
+
+    .ikon-orbit {
+      font-size: 1.5rem;
+    }
+
+    .astronout-hero {
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #38bdf8, #312e81 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      border: 3px solid rgba(224, 242, 254, 0.7);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.35);
+      animation: melayang 3s ease-in-out infinite;
+    }
+
+    @keyframes melayang {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    .box-start h1 {
+      color: #f8fafc;
+      font-size: 1.55rem;
+      text-align: center;
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    .kotak-tujuan {
+      background: rgba(30, 41, 59, 0.85);
+      border-left: 4px solid #38bdf8;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kotak-tujuan h2 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #7dd3fc;
+      margin-bottom: 6px;
+    }
+
+    .kotak-tujuan p {
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    .btn-mulai-utama {
+      width: 100%;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #090d16;
+      background: linear-gradient(135deg, #38bdf8, #a5f3fc);
+      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn-mulai-utama:hover {
+      transform: translateY(-2px);
+    }
+
+    /* ================= SLIDE 2: BERANDA (4 PILIHAN BERTAHAP) ================= */
+    .box-beranda {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      border-radius: 26px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+      width: 100%;
+    }
+
+    .ikon-beranda {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+      border: 3px solid rgba(196, 181, 253, 0.65);
+    }
+
+    .box-beranda h1 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+      color: #f8fafc;
+    }
+
+    .box-beranda p {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      line-height: 1.45;
+    }
+
+    .menu-pilihan {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .btn-menu {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 15px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s;
+    }
+
+    .btn-menu:hover {
+      transform: translateY(-2px);
+    }
+
+    .tag-tahap {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+    }
+
+    .btn-materi { background: linear-gradient(135deg, #0284c7, #2563eb); }
+    .btn-flashcard { background: linear-gradient(135deg, #0d9488, #059669); }
+    .btn-kuis { background: linear-gradient(135deg, #d97706, #ea580c); }
+    .btn-skor { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+
+    /* ================= KOTAK KONTEN UMUM ================= */
+    .box-konten {
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      border: 2px solid rgba(125, 211, 252, 0.45);
+    }
+
+    .header-halaman {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .header-halaman h2 {
+      font-size: 1.15rem;
+      color: #0f172a;
+    }
+
+    .btn-kembali {
+      background: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-lanjut {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* ================= HALAMAN MATERI ================= */
+    .foto-asli {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      border: 2px solid #cbd5e1;
+      background: #e2e8f0;
+    }
+
+    .blok-materi {
+      background: #ffffff;
+      border-left: 5px solid #2563eb;
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .blok-materi h3 {
+      font-size: 0.98rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .blok-materi ol,
+    .blok-materi ul {
+      padding-left: 18px;
+      font-size: 0.87rem;
+      color: #334155;
+      line-height: 1.55;
+    }
+
+    .blok-materi li {
+      margin-bottom: 4px;
+    }
+
+    .blok-materi p {
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .blok-kuning { border-left-color: #d97706; background: #fffbeb; }
+    .blok-ungu { border-left-color: #7c3aed; background: #f5f3ff; }
+    .blok-hijau { border-left-color: #059669; background: #ecfdf5; }
+
+    /* ================= HALAMAN FLASHCARD 3D ================= */
+    .judul-fc {
+      color: #f8fafc;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #e0f2fe;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+      font-weight: bold;
+    }
+
+    .scene-3d {
+      width: 100%;
+      max-width: 350px;
+      height: 290px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .card-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+
+    .card-inner.berputar {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 22px;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 22px;
+    }
+
+    .card-front {
+      background: #ffffff;
+      color: #0f172a;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      color: #0f172a;
+    }
+
+    .ikon-kartu {
+      font-size: 3.2rem;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .label-sisi {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .teks-kartu {
+      font-size: 1.02rem;
+      font-weight: bold;
+      color: #1e293b;
+      line-height: 1.45;
+    }
+
+    .controls {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .controls button {
+      padding: 11px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-prev { background: #e2e8f0; color: #0f172a; }
+    .btn-next { background: #10b981; color: white; }
+
+    .nav-bawah-fc {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-transparan {
+      background: rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    /* ================= HALAMAN ASESMEN / LATIHAN SOAL ================= */
+    .info-kuis {
+      display: flex;
+      justify-content: space-between;
+      background: #e2e8f0;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      font-weight: bold;
+      color: #1e293b;
+    }
+
+    .teks-soal {
+      font-size: 1.02rem;
+      font-weight: bold;
+      color: #0f172a;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .daftar-opsi {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .btn-opsi {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      border-radius: 13px;
+      font-size: 0.93rem;
+      color: #0f172a;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .btn-opsi:hover:not(:disabled) {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .btn-opsi.benar {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: bold;
+    }
+
+    .btn-opsi.salah {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .feedback-soal {
+      margin-top: 12px;
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      text-align: center;
+      display: none;
+    }
+
+    /* ================= HALAMAN SKOR GURU ================= */
+    .form-siswa {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .form-siswa input {
+      padding: 11px 13px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 0.93rem;
+      color: #0f172a;
+      background: white;
+    }
+
+    .kartu-rapor {
+      background: #f1f5f9;
+      border: 2px dashed #7c3aed;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .nilai-besar {
+      font-size: 3.3rem;
+      font-weight: 900;
+      color: #5b21b6;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .detail-rapor {
+      font-size: 0.88rem;
+      color: #1e293b;
+      line-height: 1.6;
+      margin-top: 10px;
+      background: white;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: left;
+    }
+
+    .status-lulus {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= SLIDE 1: HALAMAN PEMBUKA (JUDUL & TUJUAN) ================= -->
+  <div id="halaman-start" class="halaman aktif">
+    <div class="box-start">
+      <div class="top-orbit">
+        <span class="badge-orbit">🌌 MISI ASTRONOUT</span>
+        <span class="ikon-orbit">🚀🪐✨</span>
+      </div>
+
+      <div class="astronout-hero">👨‍🚀</div>
+
+      <h1>Transisi Morph di PowerPoint</h1>
+
+      <div class="kotak-tujuan">
+        <h2>🎯 Tujuan Pembelajaran</h2>
+        <p>
+          Peserta didik dapat membuat animasi efek logo berputar menggunakan transisi Morph di PowerPoint melalui langkah menyiapkan latar belakang serta lingkaran dengan tombol Shift, menggabungkan kelopak memakai fitur intersect, mengatur transparansi, menambahkan lingkaran putih di tengah untuk menempatkan logo, menduplikasi slide dengan mengubah ukuran serta rotasi objek, dan mengaktifkan transisi Morph pada slide kedua dengan gerakan halus, rapi, dan sesuai urutan secara mandiri.
+        </p>
+      </div>
+
+      <button class="btn-mulai-utama" onclick="bukaHalaman('halaman-beranda')">
+        🚀 Mulai Belajar
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= SLIDE 2: BERANDA (4 PILIHAN BERTAHAP) ================= -->
+  <div id="halaman-beranda" class="halaman">
+    <div class="box-beranda">
+      <div class="ikon-beranda">🛸</div>
+      <h1>Pusat Kendali Belajar</h1>
+      <p>Pilih tahap secara berurutan untuk menguasai Transisi Morph di PowerPoint dan mengerjakan asesmen.</p>
+
+      <div class="menu-pilihan">
+        <button class="btn-menu btn-materi" onclick="bukaHalaman('halaman-materi')">
+          <span>📖 Baca Materi</span>
+          <span class="tag-tahap">Tahap 1</span>
+        </button>
+
+        <button class="btn-menu btn-flashcard" onclick="bukaHalaman('halaman-flashcard')">
+          <span>🃏 FlashCard 3D</span>
+          <span class="tag-tahap">Tahap 2</span>
+        </button>
+
+        <button class="btn-menu btn-kuis" onclick="mulaiKuis()">
+          <span>📝 Latihan Soal (Asesmen)</span>
+          <span class="tag-tahap">Tahap 3</span>
+        </button>
+
+        <button class="btn-menu btn-skor" onclick="bukaHalamanSkor()">
+          <span>🏆 Skor untuk Guru</span>
+          <span class="tag-tahap">Tahap 4</span>
+        </button>
+      </div>
+
+      <button class="btn-kembali" style="margin-top: 14px; width: 100%;" onclick="bukaHalaman('halaman-start')">
+        ⬅ Kembali ke Judul &amp; Tujuan
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= HALAMAN MATERI (TAHAP 1) ================= -->
+  <div id="halaman-materi" class="halaman">
+    <div class="box-konten">
+      <div class="header-halaman">
+        <h2>📖 Tahap 1: Materi Morph</h2>
+        <button class="btn-kembali" onclick="bukaHalaman('halaman-beranda')">🛸 Menu</button>
+      </div>
+
+      <!-- Foto asli presentasi di layar -->
+      <img
+        src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80"
+        alt="Presentasi slide di laptop"
+        class="foto-asli"
+      >
+
+      <div class="blok-materi">
+        <h3>A. Membuat Bunga dari Bentuk Dasar</h3>
+        <ol>
+          <li>Buat slide baru dan masukkan gambar latar lewat <i>Insert &gt; Pictures</i>.</li>
+          <li>Gambar lingkaran lewat <i>Insert &gt; Shapes &gt; Oval</i> (tahan <b>Shift</b> agar proporsional).</li>
+          <li>Duplikat lingkaran, lalu geser agar dua lingkaran saling menumpuk di bagian tengah.</li>
+          <li>Pilih keduanya, lalu buka <i>Shape Format &gt; Merge Shapes &gt; Intersect</i> untuk mendapat satu kelopak lancip.</li>
+          <li>Duplikat kelopak, putar 90° dan susun jadi empat kelopak; duplikat dan putar lagi jadi delapan kelopak.</li>
+          <li>Buka <i>Format Shape</i>, pilih isian putih (<i>Solid fill</i>), lalu naikkan transparansi agar tembus pandang.</li>
+        </ol>
+      </div>
+
+      <div class="blok-materi">
+        <h3>B. Memasang Logo</h3>
+        <ol>
+          <li>Tambahkan lingkaran kecil di pusat bunga.</li>
+          <li>Isi lingkaran itu dengan logo lewat <i>Format Shape &gt; Fill &gt; Picture fill</i>.</li>
+        </ol>
+      </div>
+
+      <div class="blok-materi">
+        <h3>C. Membuat Animasi Morph</h3>
+        <ol>
+          <li>Duplikat slide yang sudah jadi.</li>
+          <li>Pada slide kedua, ubah ukuran, posisi, atau rotasi bunga/logo.</li>
+          <li>Pilih slide kedua, buka tab <i>Transitions</i>, lalu pilih <b>Morph</b>.</li>
+          <li>Atur durasi, tekan <i>Preview</i>, atau jalankan <i>Slide Show</i> untuk melihat hasilnya.</li>
+        </ol>
+      </div>
+
+      <div class="blok-materi blok-hijau">
+        <h3>D. Hasil Akhir &amp; Indikator Keberhasilan</h3>
+        <p>
+          Bunga dan logo tampak membesar atau mengecil dengan halus lalu berganti ke slide berikutnya. <b>Indikator keberhasilan:</b> hasil Morph berjalan mulus saat <i>Slide Show</i> dan logo tampak jelas di tengah bunga.
+        </p>
+      </div>
+
+      <div class="blok-materi blok-kuning">
+        <h3>💡 Tips Penting</h3>
+        <ul>
+          <li>Morph hanya bekerja jika objek di dua slide sama, hanya beda ukuran, posisi, atau rotasi. Karena itu slide harus diduplikat, bukan dibuat ulang.</li>
+          <li>Logo dan bentuk bisa diganti sesuai kebutuhan.</li>
+          <li>Morph ada di PowerPoint 2019 atau yang lebih baru (termasuk Microsoft 365).</li>
+        </ul>
+      </div>
+
+      <div class="blok-materi blok-ungu">
+        <h3>🎯 Capaian Tujuan Pembelajaran</h3>
+        <ol>
+          <li>Membuat kelopak memakai <i>Merge Shapes (Intersect)</i>.</li>
+          <li>Menyusun kelopak jadi bunga simetris dan mengatur isian serta transparansi.</li>
+          <li>Menyisipkan logo ke bentuk memakai <i>Picture fill</i>.</li>
+          <li>Menerapkan transisi Morph antar dua slide hasil duplikasi.</li>
+          <li>Merancang animasi pembuka atau penutup dengan logo sendiri.</li>
+        </ol>
+      </div>
+
+      <button class="btn-lanjut" style="background: #059669;" onclick="bukaHalaman('halaman-flashcard')">
+        Lanjut Tahap 2: FlashCard 3D ➡
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= HALAMAN FLASHCARD 3D (TAHAP 2) ================= -->
+  <div id="halaman-flashcard" class="halaman">
+    <h1 class="judul-fc">🃏 Tahap 2: FlashCard 3D</h1>
+    <div class="badge" id="nomor-kartu">Kartu 1 dari 5</div>
+
+    <div class="scene-3d" onclick="balikKartu()">
+      <div class="card-inner" id="card-inner">
+        <div class="card-face card-front">
+          <div class="ikon-kartu" id="ikon-depan">🌸</div>
+          <span class="label-sisi" style="background: #e2e8f0; color: #334155;">PERTANYAAN (Klik untuk putar)</span>
+          <div class="teks-kartu" id="teks-tanya">Memuat...</div>
+        </div>
+        <div class="card-face card-back" id="card-back">
+          <div class="ikon-kartu" id="ikon-belakang">🌸</div>
+          <span class="label-sisi" style="background: #10b981; color: white;">JAWABAN</span>
+          <div class="teks-kartu" id="teks-jawab">Memuat...</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn-prev" onclick="kartuSebelumnya()">⬅ Sebelumnya</button>
+      <button class="btn-next" onclick="kartuBerikutnya()">Selanjutnya ➡</button>
+    </div>
+
+    <div class="nav-bawah-fc">
+      <button class="btn-transparan" onclick="bukaHalaman('halaman-beranda')">🛸 Menu</button>
+      <button class="btn-transparan" style="background: #ea580c; border: none;" onclick="mulaiKuis()">Tahap 3: Asesmen ➡</button>
+    </div>
+  </div>
+
+  <!-- ================= HALAMAN ASESMEN / LATIHAN SOAL (TAHAP 3) ================= -->
+  <div id="halaman-kuis" class="halaman">
+    <div class="box-konten">
+      <div class="header-halaman">
+        <h2>📝 Tahap 3: Asesmen Morph</h2>
+        <button class="btn-kembali" onclick="bukaHalaman('halaman-beranda')">🛸 Menu</button>
+      </div>
+
+      <div class="info-kuis">
+        <span id="nomor-soal">Soal 1 / 5</span>
+        <span id="skor-sementara" style="color: #15803d;">Skor: 0</span>
+      </div>
+
+      <div class="teks-soal" id="teks-soal">Memuat pertanyaan...</div>
+      <div class="daftar-opsi" id="daftar-opsi"></div>
+      <div class="feedback-soal" id="feedback-soal"></div>
+
+      <button class="btn-lanjut" id="btn-soal-berikutnya" style="background: #2563eb; display: none;" onclick="soalBerikutnya()">
+        Soal Berikutnya ➡
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= HALAMAN SKOR UNTUK GURU (TAHAP 4) ================= -->
+  <div id="halaman-skor" class="halaman">
+    <div class="box-konten">
+      <div class="header-halaman">
+        <h2>🏆 Tahap 4: Skor untuk Guru</h2>
+        <button class="btn-kembali" onclick="bukaHalaman('halaman-beranda')">🛸 Menu</button>
+      </div>
+
+      <div class="form-siswa">
+        <input type="text" id="input-nama" placeholder="Nama Siswa..." oninput="perbaruiTampilanSkor()">
+        <input type="text" id="input-kelas" placeholder="Kelas..." oninput="perbaruiTampilanSkor()">
+      </div>
+
+      <div class="kartu-rapor">
+        <div style="font-size: 0.82rem; font-weight: bold; color: #475569;">NILAI ASESMEN MORPH</div>
+        <div class="nilai-besar" id="tampilan-nilai">0</div>
+        <div id="badge-status" class="status-lulus" style="background: #fee2e2; color: #991b1b;">Belum Mengerjakan Soal</div>
+
+        <div class="detail-rapor" id="detail-rapor">
+          <b>Nama:</b> -<br>
+          <b>Kelas:</b> -<br>
+          <b>Jawaban Benar:</b> 0 dari 5 soal<br>
+          <b>Waktu Selesai:</b> -
+        </div>
+      </div>
+
+      <button class="btn-lanjut" style="background: #6d28d9;" onclick="salinLaporan()">
+        📋 Salin Laporan untuk Guru
+      </button>
+      <button class="btn-lanjut" style="background: #d97706; margin-top: 8px;" onclick="mulaiKuis()">
+        🔄 Ulangi Asesmen
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function bukaHalaman(idHalaman) {
+      document.querySelectorAll(".halaman").forEach(function(hal) {
+        hal.classList.remove("aktif");
+      });
+      document.getElementById(idHalaman).classList.add("aktif");
+    }
+
+    const daftarKartu = [
+      {
+        tanya: "Fitur apa yang dipakai untuk membuat bentuk kelopak dari dua lingkaran yang saling menumpuk?",
+        jawab: "Shape Format > Merge Shapes > Intersect",
+        warna: "#e0f2fe",
+        ikon: "🌸"
+      },
+      {
+        tanya: "Bagaimana cara memasukkan logo ke dalam lingkaran di tengah bunga?",
+        jawab: "Format Shape > Fill > Picture fill",
+        warna: "#dcfce7",
+        ikon: "🖼️"
+      },
+      {
+        tanya: "Mengapa slide kedua harus dibuat dengan menduplikasi slide pertama untuk transisi Morph?",
+        jawab: "Karena Morph bekerja pada objek yang sama di dua slide yang hanya berbeda ukuran, posisi, atau rotasi.",
+        warna: "#fef3c7",
+        ikon: "📑"
+      },
+      {
+        tanya: "Di tab manakah pilihan Morph dipilih dan bagaimana cara mengecek hasilnya?",
+        jawab: "Di tab Transitions > Morph, lalu atur durasi dan tekan Preview atau jalankan Slide Show.",
+        warna: "#ede9fe",
+        ikon: "✨"
+      },
+      {
+        tanya: "Versi PowerPoint berapa yang mendukung transisi Morph dan apa indikator keberhasilannya?",
+        jawab: "PowerPoint 2019 ke atas / Microsoft 365; hasil Morph halus saat Slide Show dan logo jelas di tengah bunga.",
+        warna: "#fce7f3",
+        ikon: "🚀"
+      }
+    ];
+
+    let indeksKartu = 0;
+    let sedangBerputar = false;
+
+    function perbaruiKartu() {
+      const kartu = daftarKartu[indeksKartu];
+      const cardInner = document.getElementById("card-inner");
+      sedangBerputar = false;
+      cardInner.classList.remove("berputar");
+
+      document.getElementById("nomor-kartu").innerText = "Kartu " + (indeksKartu + 1) + " dari " + daftarKartu.length;
+      document.getElementById("ikon-depan").innerText = kartu.ikon;
+      document.getElementById("ikon-belakang").innerText = kartu.ikon;
+      document.getElementById("teks-tanya").innerText = kartu.tanya;
+      document.getElementById("teks-jawab").innerText = kartu.jawab;
+      document.getElementById("card-back").style.background = kartu.warna;
+    }
+
+    function balikKartu() {
+      sedangBerputar = !sedangBerputar;
+      document.getElementById("card-inner").classList.toggle("berputar", sedangBerputar);
+    }
+
+    function kartuBerikutnya() {
+      indeksKartu = (indeksKartu + 1) % daftarKartu.length;
+      perbaruiKartu();
+    }
+
+    function kartuSebelumnya() {
+      indeksKartu = (indeksKartu - 1 + daftarKartu.length) % daftarKartu.length;
+      perbaruiKartu();
+    }
+
+    perbaruiKartu();
+
+    const bankSoal = [
+      {
+        soal: "1. Fitur apa yang dipakai untuk membuat bentuk kelopak dari dua lingkaran yang saling menumpuk?",
+        opsi: [
+          "A. Merge Shapes > Intersect",
+          "B. Merge Shapes > Union",
+          "C. Format Painter",
+          "D. Crop to Shape"
+        ],
+        kunci: 0
+      },
+      {
+        soal: "2. Agar transisi Morph berjalan dengan baik, cara membuat slide kedua yang benar adalah...",
+        opsi: [
+          "A. Membuat slide baru dan menggambar ulang semua objek",
+          "B. Menduplikasi slide pertama lalu mengubah ukuran, posisi, atau rotasi objek",
+          "C. Menghapus semua objek di slide kedua",
+          "D. Memakai tema yang berbeda pada tiap slide"
+        ],
+        kunci: 1
+      },
+      {
+        soal: "3. Di tab manakah pilihan Morph dipilih?",
+        opsi: [
+          "A. Animations",
+          "B. Insert",
+          "C. Transitions",
+          "D. Design"
+        ],
+        kunci: 2
+      },
+      {
+        soal: "4. Bagaimana cara memasukkan logo ke dalam lingkaran di tengah bunga?",
+        opsi: [
+          "A. Format Shape > Fill > Picture fill",
+          "B. Format Shape > Line > Dashed",
+          "C. Home > Find",
+          "D. Review > Spelling"
+        ],
+        kunci: 0
+      },
+      {
+        soal: "5. Animasi Morph tampak melompat dan tidak halus. Penyebab yang paling mungkin adalah...",
+        opsi: [
+          "A. Slide terlalu banyak",
+          "B. Warna latar terlalu gelap",
+          "C. Objek di slide kedua tidak sama dengan slide pertama karena dibuat ulang",
+          "D. Ukuran file terlalu kecil"
+        ],
+        kunci: 2
+      }
+    ];
+
+    let indeksSoal = 0;
+    let jumlahBenar = 0;
+    let skorAkhir = 0;
+    let sudahMengerjakan = false;
+    let waktuSelesai = "-";
+
+    function mulaiKuis() {
+      indeksSoal = 0;
+      jumlahBenar = 0;
+      skorAkhir = 0;
+      bukaHalaman("halaman-kuis");
+      tampilkanSoal();
+    }
+
+    function tampilkanSoal() {
+      const data = bankSoal[indeksSoal];
+      document.getElementById("nomor-soal").innerText = "Soal " + (indeksSoal + 1) + " / " + bankSoal.length;
+      document.getElementById("skor-sementara").innerText = "Skor: " + (jumlahBenar * 20);
+      document.getElementById("teks-soal").innerText = data.soal;
+
+      const wadahOpsi = document.getElementById("daftar-opsi");
+      wadahOpsi.innerHTML = "";
+      document.getElementById("feedback-soal").style.display = "none";
+      document.getElementById("btn-soal-berikutnya").style.display = "none";
+
+      data.opsi.forEach(function(teksOpsi, idx) {
+        const tombol = document.createElement("button");
+        tombol.className = "btn-opsi";
+        tombol.innerText = teksOpsi;
+        tombol.onclick = function() {
+          pilihJawaban(idx, tombol);
+        };
+        wadahOpsi.appendChild(tombol);
+      });
+    }
+
+    function pilihJawaban(pilihanUser, tombolDipilih) {
+      const data = bankSoal[indeksSoal];
+      const semuaTombol = document.querySelectorAll(".btn-opsi");
+      const feedback = document.getElementById("feedback-soal");
+      const btnNext = document.getElementById("btn-soal-berikutnya");
+
+      semuaTombol.forEach(function(btn) {
+        btn.disabled = true;
+      });
+
+      if (pilihanUser === data.kunci) {
+        tombolDipilih.classList.add("benar");
+        jumlahBenar++;
+        feedback.style.background = "#dcfce7";
+        feedback.style.color = "#14532d";
+        feedback.innerText = "✅ Benar! (+20 poin)";
+      } else {
+        tombolDipilih.classList.add("salah");
+        semuaTombol[data.kunci].classList.add("benar");
+        feedback.style.background = "#fee2e2";
+        feedback.style.color = "#7f1d1d";
+        feedback.innerText = "❌ Kurang tepat. Jawaban benar: " + data.opsi[data.kunci];
+      }
+
+      skorAkhir = jumlahBenar * 20;
+      document.getElementById("skor-sementara").innerText = "Skor: " + skorAkhir;
+      feedback.style.display = "block";
+      btnNext.innerText = indeksSoal < bankSoal.length - 1 ? "Soal Berikutnya ➡" : "Lihat Skor untuk Guru 🏆";
+      btnNext.style.display = "block";
+    }
+
+    function soalBerikutnya() {
+      if (indeksSoal < bankSoal.length - 1) {
+        indeksSoal++;
+        tampilkanSoal();
+      } else {
+        sudahMengerjakan = true;
+        const sekarang = new Date();
+        waktuSelesai = sekarang.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+        bukaHalamanSkor();
+      }
+    }
+
+    function bukaHalamanSkor() {
+      bukaHalaman("halaman-skor");
+      perbaruiTampilanSkor();
+    }
+
+    function perbaruiTampilanSkor() {
+      const nama = document.getElementById("input-nama").value.trim() || "(Belum diisi)";
+      const kelas = document.getElementById("input-kelas").value.trim() || "(Belum diisi)";
+      const badgeStatus = document.getElementById("badge-status");
+
+      document.getElementById("tampilan-nilai").innerText = skorAkhir;
+
+      if (!sudahMengerjakan) {
+        badgeStatus.innerText = "Belum Menyelesaikan Asesmen";
+        badgeStatus.style.background = "#fee2e2";
+        badgeStatus.style.color = "#991b1b";
+      } else if (skorAkhir >= 80) {
+        badgeStatus.innerText = "🌟 SANGAT BAIK (TUNTAS)";
+        badgeStatus.style.background = "#dcfce7";
+        badgeStatus.style.color = "#14532d";
+      } else if (skorAkhir >= 60) {
+        badgeStatus.innerText = "👍 CUKUP BAIK (TUNTAS)";
+        badgeStatus.style.background = "#fef3c7";
+        badgeStatus.style.color = "#92400e";
+      } else {
+        badgeStatus.innerText = "📚 PERLU BELAJAR LAGI";
+        badgeStatus.style.background = "#fee2e2";
+        badgeStatus.style.color = "#991b1b";
+      }
+
+      document.getElementById("detail-rapor").innerHTML =
+        "<b>Nama:</b> " + nama + "<br>" +
+        "<b>Kelas:</b> " + kelas + "<br>" +
+        "<b>Jawaban Benar:</b> " + jumlahBenar + " dari " + bankSoal.length + " soal<br>" +
+        "<b>Nilai Akhir:</b> " + skorAkhir + " / 100<br>" +
+        "<b>Waktu Selesai:</b> " + waktuSelesai;
+    }
+
+    function salinLaporan() {
+      const nama = document.getElementById("input-nama").value.trim() || "-";
+      const kelas = document.getElementById("input-kelas").value.trim() || "-";
+      const teksLaporan =
+        "LAPORAN ASESMEN TRANSISI MORPH POWERPOINT\n" +
+        "Nama: " + nama + "\n" +
+        "Kelas: " + kelas + "\n" +
+        "Benar: " + jumlahBenar + " dari " + bankSoal.length + " soal\n" +
+        "Nilai Akhir: " + skorAkhir + "\n" +
+        "Waktu Selesai: " + waktuSelesai;
+
+      navigator.clipboard.writeText(teksLaporan).then(function() {
+        alert("Laporan berhasil disalin!");
+      }, function() {
+        alert("Gagal menyalin otomatis. Silakan screenshot halaman skor.");
+      });
+    }
+  </script>
+</body>
+</html>
